@@ -1,0 +1,10 @@
+{
+  "name": "resize-image-to-kb",
+  "version": "1.0.0",
+  "description": "Compress an image under a KB limit, or make a JPEG an exact KB size, in the browser. No dependencies.",
+  "main": "src/resize-to-kb.js",
+  "scripts": { "test": "node test/test.js" },
+  "homepage": "https://compresspiconline.com/",
+  "license": "MIT",
+  "private": true
+}

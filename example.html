@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>resize-image-to-kb example</title>
+<input type="file" id="f" accept="image/*">
+<label>KB <input type="number" id="kb" value="50" min="5"></label>
+<label><input type="checkbox" id="exact"> exact size</label>
+<button id="go">Resize</button>
+<p id="msg"></p>
+<script src="src/resize-to-kb.js"></script>
+<script>
+document.getElementById('go').onclick = async function () {
+  var file = document.getElementById('f').files[0], kb = +document.getElementById('kb').value, msg = document.getElementById('msg');
+  if (!file || !(kb > 0)) return;
+  try {
+    var blob = await (document.getElementById('exact').checked ? ResizeToKB.exactKB : ResizeToKB.compressToKB)(file, kb);
+    msg.innerHTML = '<a download="resized.jpg">Download</a> ' + blob.size + ' bytes';
+    msg.firstChild.href = URL.createObjectURL(blob);
+  } catch (e) { msg.textContent = e.message; }
+};
+</script>
+</html>
